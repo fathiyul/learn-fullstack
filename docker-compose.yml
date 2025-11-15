@@ -1,0 +1,51 @@
+# This file is the "conductor" that builds and runs all services together.
+version: '3.8'
+
+services:
+  # The Frontend Service
+  frontend:
+    # Tells Docker to build an image using the Dockerfile in the './frontend' folder
+    build: ./frontend
+    ports:
+      # Maps port 8080 on your computer (host) to port 80 in the container
+      # You'll access the website at http://localhost:8080
+      - "8080:80"
+    # This makes our frontend service depend on the backend service.
+    # Docker Compose will start the backend *before* starting the frontend.
+    depends_on:
+      - backend
+
+  # The Backend Service
+  backend:
+    # Tells Docker to build an image using the Dockerfile in the './backend' folder
+    build: ./backend
+    ports:
+      # Maps port 3001 on your computer (host) to port 3001 in the container
+      # The frontend will make API calls to http://localhost:3001
+      - "3001:3001"
+    environment:
+      # Sets an environment variable inside the container (good practice)
+      - NODE_ENV=production
+      # Add the connection string for our new Mongo service
+      # 'mongo' is the hostname, because that's what we named the service below.
+      - MONGO_URI=mongodb://mongo:27017/todoapp
+    # The backend now depends on the 'mongo' service starting first
+    depends_on:
+      - mongo
+
+  # The New Database Service
+  mongo:
+    image: mongo:latest # Use the official MongoDB image
+    ports:
+      # You can optionally map this to your host to inspect the DB
+      # with a tool like MongoDB Compass, but it's not required for the app.
+      - "27017:27017"
+    volumes:
+      # This creates a "named volume" to persist data.
+      # Even if you stop/remove the container, your data will be saved
+      # in a volume managed by Docker called 'mongo-data'.
+      - mongo-data:/data/db
+
+# We must define the named volume used by the mongo service
+volumes:
+  mongo-data:

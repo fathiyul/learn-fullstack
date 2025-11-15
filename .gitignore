@@ -1,0 +1,67 @@
+############################################
+# Node / Backend
+############################################
+
+backend/node_modules/
+backend/npm-debug.log*
+backend/yarn-debug.log*
+backend/yarn-error.log*
+backend/.env
+backend/.env.local
+backend/dist/
+backend/build/
+backend/logs/
+backend/*.log
+
+# SQLite database files
+backend/database.sqlite
+backend/database.sqlite-journal
+backend/*.db
+backend/*.db-journal
+
+############################################
+# Frontend (static or SPA)
+############################################
+
+frontend/node_modules/
+frontend/dist/
+frontend/build/
+frontend/.env
+frontend/.env.local
+frontend/.cache/
+frontend/.parcel-cache/
+frontend/npm-debug.log*
+frontend/yarn-debug.log*
+frontend/yarn-error.log*
+frontend/*.log
+
+############################################
+# OS / Editor Noise
+############################################
+
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+.idea/
+.vscode/
+*.bak
+*.tmp
+
+############################################
+# Docker
+############################################
+
+# Avoid accidentally committing huge images
+*.tar
+
+# Container artifact (if used)
+docker-data/
+docker-volume/
+
+############################################
+# Root-level logs
+############################################
+
+*.log
+logs/
